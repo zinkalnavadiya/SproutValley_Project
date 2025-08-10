@@ -2,12 +2,38 @@ using UnityEngine;
 
 public class CollectApple : MonoBehaviour
 {
-    private void OnTriggerEnter2D(Collider2D other)
+    public ScoreManager scoreManager;
+    private AudioSource audioSource;
+    private bool collected = false;
+
+    void Start()
     {
-        if (other.CompareTag("Player"))
+        if (scoreManager == null)
         {
-            Debug.Log("Apple collected!");
-            Destroy(gameObject); // remove the apple from the scene
+            scoreManager = FindFirstObjectByType<ScoreManager>();
+        }
+
+        audioSource = GetComponent<AudioSource>();
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!collected && other.CompareTag("Player"))
+        {
+            collected = true;
+            scoreManager.AddScore(1);
+
+            if (audioSource != null)
+            {
+                audioSource.Play();
+            }
+
+            // Disable visual and collider immediately
+            GetComponent<SpriteRenderer>().enabled = false;
+            GetComponent<Collider2D>().enabled = false;
+
+            // Destroy after sound finishes
+            Destroy(gameObject, audioSource.clip.length);
         }
     }
 }

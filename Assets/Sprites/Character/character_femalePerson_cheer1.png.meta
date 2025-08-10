@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      character_femalePerson_cheer1_0: -3185847280659994404
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

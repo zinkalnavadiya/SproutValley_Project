@@ -160,7 +160,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      character_femalePerson_jump_0: -5904083996221584515
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
